@@ -12,10 +12,9 @@ pull_request_rules:
       - or:
           - '#approved-reviews-by>=1'
           - label=ci:auto-merge
-      - not:
-          and:
-            - 'head*=renovate/lockfile-maintenance-*'
-            - 'created-at<24h ago'
+      - or:
+          - '- head*=renovate/lockfile-maintenance-*'
+          - 'created-at<=24h ago'
       - base=master
       - check-success=check
     actions:
